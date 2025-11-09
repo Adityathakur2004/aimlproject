@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}About - Crop Disease Prediction System{% endblock %}
+
+{% block content %}
+<section class="upload-section">
+    <h2>About Crop Doctor</h2>
+
+    <div style="max-width: 800px; margin: 0 auto;">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🌾🤖</div>
+            <p style="font-size: 1.2rem; color: var(--neutral-gray);">
+                Empowering Indian farmers with AI-driven crop disease prediction and treatment solutions
+            </p>
+        </div>
+
+        <div style="margin-bottom: 3rem;">
+            <h3 style="color: var(--primary-green); margin-bottom: 1rem;">🎯 Our Mission</h3>
+            <p>
+                To revolutionize Indian agriculture by providing accessible, accurate, and localized crop disease
+                diagnosis and treatment recommendations. We combine cutting-edge artificial intelligence with
+                agricultural expertise to help farmers protect their crops and maximize yields.
+            </p>
+        </div>
+
+        <div style="margin-bottom: 3rem;">
+            <h3 style="color: var(--primary-green); margin-bottom: 1rem;">🌍 Why India?</h3>
+            <p>
+                India is an agricultural powerhouse with diverse agro-climatic zones, supporting over 500 million
+                farmers. However, crop diseases cause significant losses annually. Our system addresses this by:
+            </p>
+            <ul style="margin-left: 2rem; margin-top: 1rem;">
+                <li>Supporting all major crops grown across India's 15 agro-climatic zones</li>
+                <li>Providing region-specific treatment recommendations</li>
+                <li>Offering multilingual support for better accessibility</li>
+                <li>Working offline for farmers in remote areas</li>
+            </ul>
+        </div>
+
+        <div style="margin-bottom: 3rem;">
+            <h3 style="color: var(--primary-green); margin-bottom: 1rem;">🔬 Technology</h3>
+            <p>
+                Our AI model uses advanced computer vision and machine learning techniques trained on thousands
+                of crop disease images from across India. The system includes:
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div style="background: var(--light-gray); padding: 1rem; border-radius: 5px; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🖼️</div>
+                    <strong>Image Recognition</strong><br>
+                    <small>Advanced CNN models for disease detection</small>
+                </div>
+                <div style="background: var(--light-gray); padding: 1rem; border-radius: 5px; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌐</div>
+                    <strong>Regional Intelligence</strong><br>
+                    <small>Localized treatment recommendations</small>
+                </div>
+                <div style="background: var(--light-gray); padding: 1rem; border-radius: 5px; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🗣️</div>
+                    <strong>Multilingual</strong><br>
+                    <small>Support for 10+ Indian languages</small>
+                </div>
+                <div style="background: var(--light-gray); padding: 1rem; border-radius: 5px; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📱</div>
+                    <strong>Mobile-First</strong><br>
+                    <small>PWA for offline functionality</small>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 3rem;">
+            <h3 style="color: var(--primary-green); margin-bottom: 1rem;">📊 Impact</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                <div style="text-align: center; background: #E8F5E8; padding: 1rem; border-radius: 5px;">
+                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary-green);">90%</div>
+                    <div>Detection Accuracy</div>
+                </div>
+                <div style="text-align: center; background: #E8F5E8; padding: 1rem; border-radius: 5px;">
+                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary-green);">15</div>
+                    <div>Agro-Climatic Zones</div>
+                </div>
+                <div style="text-align: center; background: #E8F5E8; padding: 1rem; border-radius: 5px;">
+                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary-green);">20+</div>
+                    <div>Major Crops</div>
+                </div>
+                <div style="text-align: center; background: #E8F5E8; padding: 1rem; border-radius: 5px;">
+                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary-green);">10+</div>
+                    <div>Languages</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 3rem;">
+            <h3 style="color: var(--primary-green); margin-bottom: 1rem;">🤝 Partnerships</h3>
+            <p>
+                We collaborate with agricultural universities, research institutions, and government bodies
+                including ICAR, state agriculture universities, and Krishi Vigyan Kendras to ensure accuracy
+                and relevance of our recommendations.
+            </p>
+        </div>
+
+        <div style="margin-bottom: 3rem;">
+            <h3 style="color: var(--primary-green); margin-bottom: 1rem;">📞 Contact Us</h3>
+            <div style="background: var(--light-gray); padding: 1rem; border-radius: 5px;">
+                <p><strong>Email:</strong> support@cropdoctor.in</p>
+                <p><strong>Phone:</strong> +91-1800-XXX-XXXX</p>
+                <p><strong>Address:</strong> Agricultural Innovation Hub, New Delhi, India</p>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <h3 style="color: var(--primary-green); margin-bottom: 1rem;">🚀 Get Started</h3>
+            <p style="margin-bottom: 1rem;">
+                Ready to protect your crops? Start diagnosing diseases today!
+            </p>
+            <a href="{{ url_for('upload') }}" class="btn btn-primary">Upload Image</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

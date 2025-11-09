@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Crop Disease Prediction System{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h1>Welcome to Crop Doctor</h1>
+        <p>AI-powered crop disease prediction and treatment recommendations for Indian farmers</p>
+        <div class="cta-buttons">
+            <a href="{{ url_for('upload') }}" class="btn btn-primary">Diagnose Disease</a>
+            <a href="{{ url_for('crops') }}" class="btn btn-secondary">View Crops</a>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <div class="feature-icon">📷</div>
+        <h3>Image-Based Detection</h3>
+        <p>Upload photos of your crops and get instant disease diagnosis using advanced AI technology.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">🌍</div>
+        <h3>Regional Intelligence</h3>
+        <p>Get treatment recommendations tailored to your specific agro-climatic zone across India.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">🌱</div>
+        <h3>Multiple Treatment Options</h3>
+        <p>Receive organic, chemical, and integrated pest management solutions for effective crop protection.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">🗣️</div>
+        <h3>Multilingual Support</h3>
+        <p>Access the system in multiple Indian languages for better understanding and usability.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Mobile-Friendly</h3>
+        <p>Use the system on any device - smartphone, tablet, or computer with responsive design.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Cost-Effective</h3>
+        <p>Get accurate diagnosis and treatment advice to minimize crop losses and optimize costs.</p>
+    </div>
+</section>
+
+<section class="upload-section">
+    <h2>Quick Diagnosis</h2>
+    <div class="upload-area" onclick="document.getElementById('quick-upload').click()">
+        <div class="upload-icon">📷</div>
+        <div class="upload-text">
+            <strong>Click to upload an image</strong><br>
+            or drag and drop your crop photo here
+        </div>
+        <form id="quick-upload-form" action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+            <input type="file" id="quick-upload" name="file" accept="image/*" style="display: none;">
+        </form>
+    </div>
+    <p style="text-align: center; margin-top: 1rem; color: var(--neutral-gray);">
+        Supported formats: PNG, JPG, JPEG, GIF (Max 16MB)
+    </p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('quick-upload').addEventListener('change', function() {
+    if (this.files.length > 0) {
+        document.getElementById('quick-upload-form').submit();
+    }
+});
+
+// Drag and drop functionality
+const uploadArea = document.querySelector('.upload-area');
+
+['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+    uploadArea.addEventListener(eventName, preventDefaults, false);
+});
+
+function preventDefaults(e) {
+    e.preventDefault();
+    e.stopPropagation();
+}
+
+['dragenter', 'dragover'].forEach(eventName => {
+    uploadArea.addEventListener(eventName, highlight, false);
+});
+
+['dragleave', 'drop'].forEach(eventName => {
+    uploadArea.addEventListener(eventName, unhighlight, false);
+});
+
+function highlight(e) {
+    uploadArea.classList.add('dragover');
+}
+
+function unhighlight(e) {
+    uploadArea.classList.remove('dragover');
+}
+
+uploadArea.addEventListener('drop', handleDrop, false);
+
+function handleDrop(e) {
+    const dt = e.dataTransfer;
+    const files = dt.files;
+
+    if (files.length > 0) {
+        const fileInput = document.getElementById('quick-upload');
+        fileInput.files = files;
+        document.getElementById('quick-upload-form').submit();
+    }
+}
+</script>
+{% endblock %}

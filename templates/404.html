@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found - Crop Disease Prediction{% endblock %}
+
+{% block content %}
+<section class="upload-section" style="text-align: center;">
+    <h1 style="color: var(--error-red); font-size: 4rem; margin-bottom: 1rem;">404</h1>
+    <h2 style="color: var(--primary-green); margin-bottom: 2rem;">Page Not Found</h2>
+    <p style="color: var(--neutral-gray); font-size: 1.2rem; margin-bottom: 2rem;">
+        The page you're looking for doesn't exist or has been moved.
+    </p>
+
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="{{ url_for('home') }}" class="btn btn-primary">🏠 Go Home</a>
+        <a href="{{ url_for('upload') }}" class="btn btn-secondary">📷 Upload Image</a>
+        <a href="{{ url_for('crops') }}" class="btn btn-secondary">🌾 View Crops</a>
+    </div>
+
+    <div style="margin-top: 3rem; padding: 2rem; background: var(--light-gray); border-radius: 10px;">
+        <h3 style="color: var(--primary-green); margin-bottom: 1rem;">🔍 Popular Pages</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+            <a href="{{ url_for('home') }}" style="text-decoration: none; color: var(--primary-green);">
+                <div style="background: white; padding: 1rem; border-radius: 5px; border: 1px solid var(--light-green);">
+                    <h4 style="margin: 0;">Home</h4>
+                    <p style="margin: 0.5rem 0 0 0; color: var(--neutral-gray); font-size: 0.9rem;">Main dashboard</p>
+                </div>
+            </a>
+            <a href="{{ url_for('upload') }}" style="text-decoration: none; color: var(--primary-green);">
+                <div style="background: white; padding: 1rem; border-radius: 5px; border: 1px solid var(--light-green);">
+                    <h4 style="margin: 0;">Disease Diagnosis</h4>
+                    <p style="margin: 0.5rem 0 0 0; color: var(--neutral-gray); font-size: 0.9rem;">Upload crop images</p>
+                </div>
+            </a>
+            <a href="{{ url_for('crops') }}" style="text-decoration: none; color: var(--primary-green);">
+                <div style="background: white; padding: 1rem; border-radius: 5px; border: 1px solid var(--light-green);">
+                    <h4 style="margin: 0;">Crop Information</h4>
+                    <p style="margin: 0.5rem 0 0 0; color: var(--neutral-gray); font-size: 0.9rem;">Learn about diseases</p>
+                </div>
+            </a>
+            <a href="{{ url_for('about') }}" style="text-decoration: none; color: var(--primary-green);">
+                <div style="background: white; padding: 1rem; border-radius: 5px; border: 1px solid var(--light-green);">
+                    <h4 style="margin: 0;">About</h4>
+                    <p style="margin: 0.5rem 0 0 0; color: var(--neutral-gray); font-size: 0.9rem;">Project details</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

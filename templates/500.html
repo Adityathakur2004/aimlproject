@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error - Crop Disease Prediction{% endblock %}
+
+{% block content %}
+<section class="upload-section" style="text-align: center;">
+    <h1 style="color: var(--error-red); font-size: 4rem; margin-bottom: 1rem;">500</h1>
+    <h2 style="color: var(--primary-green); margin-bottom: 2rem;">Server Error</h2>
+    <p style="color: var(--neutral-gray); font-size: 1.2rem; margin-bottom: 2rem;">
+        Something went wrong on our end. We're working to fix this issue.
+    </p>
+
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="{{ url_for('home') }}" class="btn btn-primary">🏠 Go Home</a>
+        <a href="{{ url_for('upload') }}" class="btn btn-secondary">📷 Try Again</a>
+    </div>
+
+    <div style="margin-top: 3rem; padding: 2rem; background: var(--light-gray); border-radius: 10px;">
+        <h3 style="color: var(--primary-green); margin-bottom: 1rem;">🔧 What happened?</h3>
+        <p style="color: var(--neutral-gray); margin-bottom: 1rem;">
+            Our server encountered an unexpected error while processing your request.
+            This might be due to:
+        </p>
+        <ul style="text-align: left; display: inline-block; color: var(--neutral-gray);">
+            <li>Temporary server overload</li>
+            <li>Maintenance or updates in progress</li>
+            <li>A bug in our system</li>
+        </ul>
+
+        <div style="margin-top: 2rem; padding: 1rem; background: #FFF3E0; border-radius: 5px; border-left: 4px solid var(--warning-orange);">
+            <h4 style="color: var(--warning-orange); margin: 0 0 0.5rem 0;">💡 Quick Fix</h4>
+            <p style="margin: 0; color: var(--neutral-gray);">
+                Try refreshing the page or going back to the home page. If the problem persists,
+                please contact our support team.
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

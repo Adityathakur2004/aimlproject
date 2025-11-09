@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}{{ crop.title() }} Diseases - Crop Disease Prediction{% endblock %}
+
+{% block content %}
+<section class="upload-section">
+    <h2>{{ crop.title() }} Diseases</h2>
+    <p style="text-align: center; margin-bottom: 2rem; color: var(--neutral-gray);">
+        Common diseases affecting {{ crop }} crops in India with symptoms and treatments
+    </p>
+
+    <div style="margin-bottom: 2rem;">
+        <a href="{{ url_for('crops') }}" class="btn btn-secondary">← Back to All Crops</a>
+        <a href="{{ url_for('upload') }}" class="btn btn-primary" style="margin-left: 1rem;">Diagnose Disease</a>
+    </div>
+
+    <div style="display: grid; gap: 2rem;">
+        {% for disease_key, disease_info in diseases.items() %}
+        <div class="results" style="margin-bottom: 0;">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                <div>
+                    <h3 style="color: var(--primary-green); margin-bottom: 0.5rem;">{{ disease_info.name }}</h3>
+                    <p style="color: var(--neutral-gray); font-style: italic;">{{ disease_info.get('scientific_name', 'Unknown Species') }}</p>
+                </div>
+                <div class="confidence">Confidence: {{ "%.0f"|format(disease_info.confidence * 100) }}%</div>
+            </div>
+
+            <div class="symptoms">
+                <h4>🔍 Symptoms</h4>
+                <div class="symptom-list">
+                    {% for symptom in disease_info.symptoms %}
+                    <div class="symptom-item">
+                        • {{ symptom }}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="treatments">
+                <h4>💊 Treatment Options</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+                    <div style="background: #E8F5E8; padding: 1rem; border-radius: 5px;">
+                        <h5 style="color: var(--primary-green);">🌱 Organic</h5>
+                        <p style="margin: 0;">{{ disease_info.treatment.organic }}</p>
+                    </div>
+                    <div style="background: #FFF3E0; padding: 1rem; border-radius: 5px;">
+                        <h5 style="color: var(--warning-orange);">🧪 Chemical</h5>
+                        <p style="margin: 0;">{{ disease_info.treatment.chemical }}</p>
+                    </div>
+                    <div style="background: #E3F2FD; padding: 1rem; border-radius: 5px;">
+                        <h5 style="color: var(--info-blue);">🔄 IPM</h5>
+                        <p style="margin: 0;">{{ disease_info.treatment.ipm }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 1rem; padding: 1rem; background: var(--light-gray); border-radius: 5px;">
+                <strong>📊 Causative Agent:</strong> {{ disease_info.get('causative_agent', 'Bacterial').title() }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="margin-top: 3rem; text-align: center;">
+        <h3 style="color: var(--primary-green); margin-bottom: 1rem;">📷 Need Help Identifying?</h3>
+        <p style="color: var(--neutral-gray); margin-bottom: 1rem;">
+            Upload a photo of your {{ crop }} crop to get AI-powered disease diagnosis
+        </p>
+        <a href="{{ url_for('upload') }}" class="btn btn-primary">Upload Image for Diagnosis</a>
+    </div>
+</section>
+{% endblock %}

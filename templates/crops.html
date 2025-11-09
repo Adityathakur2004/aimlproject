@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Supported Crops - Crop Disease Prediction{% endblock %}
+
+{% block content %}
+<section class="upload-section">
+    <h2>Supported Crops</h2>
+    <p style="text-align: center; margin-bottom: 2rem; color: var(--neutral-gray);">
+        We support disease diagnosis for the following major crops grown across India
+    </p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+        {% for crop in crops %}
+        <div class="feature-card" style="cursor: pointer;" onclick="window.location.href='{{ url_for('crop_info', crop_name=crop) }}'">
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">
+                    {% if crop == 'rice' %}🌾{% elif crop == 'wheat' %}🌿{% elif crop == 'tomato' %}🍅{% else %}🌱{% endif %}
+                </div>
+                <h3 style="margin-bottom: 1rem;">{{ crop.title() }}</h3>
+                <p style="color: var(--neutral-gray); margin-bottom: 1rem;">
+                    {% if crop == 'rice' %}
+                        Staple food crop, majorly grown in Kharif season
+                    {% elif crop == 'wheat' %}
+                        Winter crop, important cereal for food security
+                    {% elif crop == 'tomato' %}
+                        Popular vegetable crop with high economic value
+                    {% else %}
+                        Important crop with multiple disease susceptibilities
+                    {% endif %}
+                </p>
+                <a href="{{ url_for('crop_info', crop_name=crop) }}" class="btn btn-primary" style="margin-top: 1rem;">View Diseases</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="margin-top: 3rem; text-align: center;">
+        <h3 style="color: var(--primary-green); margin-bottom: 1rem;">🚀 Expanding Coverage</h3>
+        <p style="color: var(--neutral-gray); max-width: 600px; margin: 0 auto;">
+            We're continuously adding support for more crops including cotton, sugarcane, maize, potato, and various fruits.
+            If you don't see your crop listed, <a href="{{ url_for('about') }}" style="color: var(--primary-green);">contact us</a> to request support.
+        </p>
+    </div>
+</section>
+{% endblock %}

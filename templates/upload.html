@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Image - Crop Disease Diagnosis{% endblock %}
+
+{% block content %}
+<section class="upload-section">
+    <h2>Upload Crop Image for Disease Diagnosis</h2>
+
+    <div style="max-width: 600px; margin: 0 auto;">
+        <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data" id="upload-form">
+            <div class="form-group">
+                <label for="file" class="form-label">Select Image File</label>
+                <input type="file" id="file" name="file" accept="image/*" required class="form-input">
+                <small style="color: var(--neutral-gray); display: block; margin-top: 0.5rem;">
+                    Supported formats: PNG, JPG, JPEG, GIF (Max 16MB)
+                </small>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <button type="submit" class="btn btn-primary" id="submit-btn">
+                    <span id="submit-text">Analyze Image</span>
+                    <span id="loading" class="loading" style="display: none;"></span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div style="margin-top: 3rem; padding: 2rem; background: var(--light-gray); border-radius: 10px;">
+        <h3 style="color: var(--primary-green); margin-bottom: 1rem;">📋 Tips for Better Results</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+            <div>
+                <h4>📸 Image Quality</h4>
+                <ul style="margin-left: 1rem;">
+                    <li>Take clear, well-lit photos</li>
+                    <li>Focus on affected areas</li>
+                    <li>Use natural lighting when possible</li>
+                    <li>Avoid blurry or dark images</li>
+                </ul>
+            </div>
+            <div>
+                <h4>🎯 What to Photograph</h4>
+                <ul style="margin-left: 1rem;">
+                    <li>Leaves showing symptoms</li>
+                    <li>Stems with lesions</li>
+                    <li>Fruits with spots or rot</li>
+                    <li>Include healthy parts for comparison</li>
+                </ul>
+            </div>
+            <div>
+                <h4>🌱 Best Practices</h4>
+                <ul style="margin-left: 1rem;">
+                    <li>Take multiple angles</li>
+                    <li>Clean the camera lens</li>
+                    <li>Hold camera steady</li>
+                    <li>Include reference object (coin, leaf) for scale</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('upload-form').addEventListener('submit', function(e) {
+    const submitBtn = document.getElementById('submit-btn');
+    const submitText = document.getElementById('submit-text');
+    const loading = document.getElementById('loading');
+
+    submitBtn.disabled = true;
+    submitText.textContent = 'Analyzing...';
+    loading.style.display = 'inline-block';
+});
+
+// File validation
+document.getElementById('file').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        // Check file size (16MB)
+        if (file.size > 16 * 1024 * 1024) {
+            alert('File size must be less than 16MB');
+            e.target.value = '';
+            return;
+        }
+
+        // Check file type
+        const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/gif'];
+        if (!allowedTypes.includes(file.type)) {
+            alert('Please select a valid image file (PNG, JPG, JPEG, GIF)');
+            e.target.value = '';
+            return;
+        }
+    }
+});
+</script>
+{% endblock %}
