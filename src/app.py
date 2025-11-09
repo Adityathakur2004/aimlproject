@@ -6,9 +6,9 @@ import numpy as np
 from PIL import Image
 import io
 
-app = Flask(__name__, template_folder=os.path.join(os.path.dirname(__file__), '..', 'templates'), static_folder=os.path.join(os.path.dirname(__file__), '..', 'static'))
+app = Flask(__name__)
 app.config['SECRET_KEY'] = 'crop-disease-prediction-secret-key'
-app.config['UPLOAD_FOLDER'] = os.path.join(os.path.dirname(__file__), '..', 'static', 'uploads')
+app.config['UPLOAD_FOLDER'] = '/tmp/uploads'  # Use /tmp for serverless environment
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max file size
 
 # Ensure upload directory exists
